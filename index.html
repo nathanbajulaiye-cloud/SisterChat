@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat with My Sister 💬</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #2f3136;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      margin: 0;
+    }
+    .chat-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 15px;
+      background: #36393f;
+    }
+    .message {
+      background: #40444b;
+      margin: 8px 0;
+      padding: 10px 15px;
+      border-radius: 10px;
+      max-width: 70%;
+      word-wrap: break-word;
+    }
+    .message.user1 {
+      background: #5865f2;
+      margin-left: auto;
+    }
+    .input-area {
+      display: flex;
+      padding: 10px;
+      background: #202225;
+      gap: 10px;
+    }
+    .input-area input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+    }
+    .input-area button {
+      background: #5865f2;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .input-area button:hover {
+      background: #4752c4;
+    }
+    .user-select {
+      display: flex;
+      justify-content: center;
+      padding: 10px;
+      background: #23272a;
+    }
+    .user-select select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: none;
+      background: #40444b;
+      color: white;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="user-select">
+    <label for="user">You are: </label>
+    <select id="user">
+      <option value="user1">You</option>
+      <option value="user2">Sister</option>
+    </select>
+  </div>
+
+  <div class="chat-container" id="chat"></div>
+
+  <div class="input-area">
+    <input type="text" id="message" placeholder="Type a message...">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+
+  <script>
+    const chat = document.getElementById("chat");
+
+    function sendMessage() {
+      const user = document.getElementById("user").value;
+      const message = document.getElementById("message").value.trim();
+
+      if (message === "") return;
+
+      const msgDiv = document.createElement("div");
+      msgDiv.classList.add("message", user);
+      msgDiv.textContent = message;
+      chat.appendChild(msgDiv);
+      document.getElementById("message").value = "";
+      chat.scrollTop = chat.scrollHeight;
+    }
+  </script>
+</body>
+</html>
